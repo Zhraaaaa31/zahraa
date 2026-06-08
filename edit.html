@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Barang - MyWishlist</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+</head>
+<body class="bg-light">
+
+    <div class="container mt-5" style="max-width: 900px">
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-4 p-md-5">
+          <h3 class="text-dark fw-bold mb-4">Edit Barang Impian</h3>
+
+          <form action="index.html" method="GET">
+            <div class="mb-3">
+              <label for="nama_barang" class="form-label fw-semibold">Nama Barang</label>
+              <input type="text" id="nama_barang" class="form-control" value="Kaos Polos Hitam" required />
+            </div>
+
+            <div class="mb-3">
+              <label for="harga_barang" class="form-label fw-semibold">Harga Barang</label>
+              <div class="input-group">
+                <span class="input-group-text">Rp</span>
+                <input type="number" id="harga_barang" class="form-control" value="150000" required />
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="link_barang" class="form-label fw-semibold">Link Produk</label>
+              <input type="url" id="link_barang" class="form-control" value="https://shopee.co.id" />
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3">
+                <label for="status_barang" class="form-label fw-semibold">Status Barang</label>
+                <select id="status_barang" class="form-select" required>
+                  <option value="Belum Dibeli">Belum Dibeli</option>
+                  <option value="Sudah Dibeli" selected>Sudah Dibeli</option>
+                </select>
+              </div>
+
+              <div class="col-md-6 mb-3">
+                <label for="keterangan_barang" class="form-label fw-semibold">Kategori Barang</label>
+                <select id="keterangan_barang" class="form-select" required>
+                  <option value="MakeUp">MakeUp</option>
+                  <option value="Aksesoris">Aksesoris</option>
+                  <option value="Pakaian" selected>Pakaian</option>
+                  <option value="Elektronik">Elektronik</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-4">
+              <label for="foto_barang" class="form-label fw-semibold">Foto Barang (Opsional)</label>
+              <input type="file" id="foto_barang" class="form-control" />
+              <div class="mt-2 text-muted small">Foto saat ini: <b>kaos_hitam.jpg</b></div>
+            </div>
+
+            <div class="d-flex gap-2">
+              <button type="submit" class="btn btn-primary fw-semibold px-4">Simpan Perubahan</button>
+              <a href="index.html" class="btn btn-secondary px-4">Batal</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
