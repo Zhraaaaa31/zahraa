@@ -15,153 +15,163 @@
     </div>
     @endif
 
-    <div class="card p-3 mb-4 bg-light border">
-        <form action="/wish" method="GET" class="row g-3 align-items-center">
-            <div class="col-md-5">
-                <label class="form-label small fw-bold mb-1">Masukkan Isi Celengan Saat Ini:</label>
-                <div class="input-group input-group-sm">
-                    <span class="input-group-text">Rp</span>
-                    <input type="number" class="form-control" name="total_tabungan" placeholder="Contoh: 500000" value="{{ $total_tabungan }}">
+    <!-- tabungan -->
+
+<form action="/wish" method="GET" class="mb-4">
+    @if(request('cari'))
+        <input type="hidden" name="cari" value="{{ request('cari') }}">
+    @endif
+
+    <div class="card mb-3 text-white shadow-lg" style="background-color: #3b82f6; border-radius: 12px;">
+        <div class="d-flex align-items-center py-3 px-3" style="border: 2px solid #534AB7; border-radius: 10px;">
+            <img src="{{ asset('img/piggy.png') }}" width="50" height="50" alt="Celengan">
+            <div class="ms-3 w-100">
+                <div class="small fw-bold text-uppercase" style="letter-spacing: 0.5px;">
+                    Isi celengan saat ini :
+                </div>
+                <div class="input-group mt-2">
+                    <span class="input-group-text bg-light text-dark fw-bold">Rp</span>
+                    <input type="number" 
+                           class="form-control" 
+                           name="total_tabungan" 
+                           id="input-celengan"
+                           placeholder="Contoh: 500000" 
+                           value="{{ $total_tabungan }}"
+                           oninput="this.form.submit()">
+                </div>
+                <div class="text-white-50 mt-1" style="font-size: 11px;">
+                    *Tabel rekomendasi di bawah akan langsung berubah otomatis saat Anda mengetik!
                 </div>
             </div>
-            <div class="col-md-4">
-                <label class="form-label small fw-bold mb-1">Cari Nama Barang:</label>
-                <input type="text" name="cari" class="form-control form-control-sm" placeholder="Masukkan kata kunci..." value="{{ $cari }}" />
-            </div>
-            <div class="col-md-3 align-self-end">
-                <button type="submit" class="btn btn-sm btn-secondary w-100"> Cari</button>
-            </div>
-        </form>
+        </div>
     </div>
+</form>
 
+    <!-- hitung total -->
     <div class="row g-3 mb-4 text-center">
         <div class="col-md-6">
-            <div class="p-2 bg-danger-subtle border text-danger rounded">
+            <div class="p-2 " style="color:#854F0B; background-color: #FAEEDA; border: 2px solid #FAC775; border-radius: 10px color: #0F6E56;">
                 <span class="small fw-bold">TOTAL TARGET WISHLIST:</span>
                 <h5 class="mb-0 fw-bold">Rp {{ number_format($total_target, 0, ',', '.') }}</h5>
             </div>
         </div>
         <div class="col-md-6">
-            <div class="p-2 bg-success-subtle border text-success rounded">
+            <div class="p-2 " style="color:#0B5345; background-color: #E1F5EE; border: 2px solid #9FE1CB; border-radius: 10px;">
                 <span class="small fw-bold">TOTAL SUDAH TERBELI:</span>
                 <h5 class="mb-0 fw-bold">Rp {{ number_format($total_terbeli, 0, ',', '.') }}</h5>
             </div>
         </div>
     </div>
 
-    <div class="mb-3 d-flex justify-content-between align-items-center">
-        <h4>Daftar Keinginan (Belum Dibeli)</h4>
-        <a href="/wish/create" class="btn btn-primary my-3">Tambah Data</a>
-    </div>
-
-    <table class="table table-striped table-bordered align-middle">
-        <thead>
-            <tr>
-                <th scope="col" style="width: 5%">No</th>
-                <th scope="col" style="width: 10%">Foto</th>
-                <th scope="col">Nama Barang</th>
-                <th scope="col">Harga</th>    
-                <th scope="col">Kategori</th>    
-                <th scope="col">Link Produk</th>   
-                <th scope="col">Status</th> 
-                <th scope="col" width="200px">Aksi</th>     
-            </tr>
-        </thead>
-        <tbody>
-            @php $no_belum = 1; @endphp
-            @foreach($wish as $row)
-                @if($row->status == 'Belum Dibeli')
-                    @php
-                        $cukup = ($total_tabungan !== '' && $total_tabungan >= $row->harga);
-                    @endphp
-                    <tr class="{{ $cukup ? 'table-success' : '' }}">
-                        <td>{{ $no_belum++ }}</td>
-                        <td>
-                            @if($row->foto)
-                                <img src="{{ asset('uploads/'.$row->foto) }}" width="60" height="60" style="object-fit: cover; border-radius: 5px;">
-                            @else
-                                <span class="text-muted small">No Photo</span>
-                            @endif
-                        </td>
-                        <td>
-                            <div class="fw-bold">{{ $row->nama_barang }}</div>
-                            @if($total_tabungan !== '')
-                                <span class="badge {{ $cukup ? 'bg-success' : 'bg-danger' }} mt-1" style="font-size: 10px;">
+    <hr>
+    <!-- tampilan belum dibeli -->
+        <div class="mb-3 d-flex justify-content-between align-items-center">
+            <h4>Daftar Keinginan (Belum Dibeli)</h4>
+        </div>
+        <!-- cari dan tambah -->
+        <div class="d-flex flex-column flex-sm-row justify-content-end gap-2 mb-3 ">
+            <form action="/wish" method="GET" class=" flex-grow-1 " style="max-width: 400px;">
+                <div class="input-group">
+                    <input type="text" name="cari_belum" class="form-control " placeholder="Cari barang..." value="{{ $cari_belum }}">
+                    <button class="btn btn-primary px-4" type="submit">Cari</button>
+                </div>
+            </form>
+            <a href="/wish/create" class="btn btn-warning text-white fw-semibold d-flex align-items-center justify-content-center gap-1 " style="background-color: #f79473; border: none;">
+                ➕ Tambah Keinginan
+            </a>   
+        </div>
+        <!-- tampilan card -->
+    <div class="row d-flex justify-content-center">
+    @php $no_belum = 1; @endphp
+    @foreach($wish_belum as $row)
+        @if($row->status == 'Belum Dibeli')
+            @php
+                $cukup = ($total_tabungan !== '' && $total_tabungan >= $row->harga);
+            @endphp
+            <div class="col-md-4 col-lg-3 mb-4"> 
+                <div class="card h-100 {{ $cukup ? 'border-success' : '' }}" style="width: 100%; max-width: 420px;">              
+                    @if($row->foto)
+                        <img src="{{ asset('uploads/'.$row->foto) }}" class="card-img-top" style="height: 180px; object-fit: cover;">                  
+                    @endif             
+                    <div class="card-body d-flex flex-column">  
+                        <h4 class="card-title fw-bold text-truncate">{{ $row->nama_barang }}</h4>    
+                        @if($total_tabungan !== '')
+                            <div>
+                                <span class="badge {{ $cukup ? 'bg-success' : 'bg-danger' }} mb-2">
                                     {{ $cukup ? 'Uang Cukup' : 'Tabungan Kurang' }}
                                 </span>
-                            @endif
-                        </td>
-                        <td>Rp {{ number_format($row->harga, 0, ',', '.') }}</td>
-                        <td>{{ $row->kategori }}</td>
-                        <td>
+                            </div>
+                        @endif   
+                        <h5 class="card-text text-primary fw-bold">Rp {{ number_format($row->harga, 0, ',', '.') }}</h5>
+                        <p class="card-text">Kategori: {{ $row->kategori }}</p>
+                        <p class="card-text mb-3"><span class="badge bg-secondary">{{ $row->status }}</span></p>    
+                        <div class="mt-auto">
                             @if($row->link)
-                                <a href="{{ $row->link }}" target="_blank" class="btn btn-sm btn-outline-secondary py-0">Buka Toko </a>
-                            @else - @endif
-                        </td>
-                        <td>{{ $row->status }}  </td>
-                        <td>
-                            <a href="/wish/{{ $row->id }}/edit" class="btn btn-sm btn-warning">Edit</a> |
-                            <form action="/wish/{{ $row->id }}" method="POST" class="d-inline" onsubmit="return confirm('Apakah anda yakin ingin menghapus data ini?')">
-                                @csrf 
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
-                            </form>
-                        </td>
-                    </tr>
-                @endif
-            @endforeach
-        </tbody>
-    </table>
-
-    <h4 class="mt-5 text-success"> Riwayat Pembelian (Sudah Dibeli)</h4>
-    <table class="table table-striped table-bordered align-middle mt-3">
-        <thead>
-            <tr>
-                <th scope="col" style="width: 5%">No</th>
-                <th scope="col" style="width: 10%">Foto</th>
-                <th scope="col">Nama Barang</th>
-                <th scope="col">Harga Final</th>    
-                <th scope="col">Kategori</th>    
-                <th scope="col">Link Toko</th> 
-                <th scope="col">Status</th>
-                <th scope="col" width="200px">Aksi</th>     
-            </tr>
-        </thead>
-        <tbody>
-            @php $no_sudah = 1; @endphp
-            @foreach($wish as $row)
-                @if($row->status == 'Sudah Dibeli')
-                    <tr>
-                        <td>{{ $no_sudah++ }}</td>
-                        <td>
-                            @if($row->foto)
-                                <img src="{{ asset('uploads/'.$row->foto) }}" width="60" height="60" style="object-fit: cover; border-radius: 5px;">
-                            @else
-                                <span class="text-muted small">No Photo</span>
-                            @endif
-                        </td>
-                        <td class="fw-bold">{{ $row->nama_barang }}</td>
-                        <td class="text-success fw-bold">Rp {{ number_format($row->harga, 0, ',', '.') }}</td>
-                        <td>{{ $row->kategori }}</td>
-                        <td>
-                            @if($row->link)
-                                <a href="{{ $row->link }}" target="_blank" class="btn btn-sm btn-outline-secondary py-0">Buka Toko </a>
-                            @else - @endif
-                        </td>
-                        <td>{{ $row->status }}  </td>
-                        <td>
-                            <a href="/wish/{{ $row->id }}/edit" class="btn btn-sm btn-warning">Edit</a> |
-                            <form action="/wish/{{ $row->id }}" method="POST" class="d-inline" onsubmit="return confirm('Apakah anda yakin ingin menghapus data ini?')">
-                                @csrf 
-                                @method('DELETE')
-                                <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
-                            </form>
-                        </td>
-                    </tr>
-                @endif
-            @endforeach
-        </tbody>
-    </table>
+                                <a href="{{ $row->link }}" target="_blank" class="btn btn-outline-primary btn-sm w-100 mb-2">Buka Toko 🔗</a>
+                            @endif     
+                            <div class="d-flex gap-2">
+                                <a href="/wish/{{ $row->id }}/edit" class="btn btn-sm btn-warning flex-grow-1">Edit</a>      
+                                <form action="/wish/{{ $row->id }}" method="POST" class="d-inline flex-grow-1" onsubmit="return confirm('Apakah anda yakin ingin menghapus data ini?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-danger w-100">Hapus</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endif
+    @endforeach
 </div>
+
+    <hr>
+    <h4 class="mt-5 text-success"> Riwayat Pembelian (Sudah Dibeli)</h4>
+    <!-- pencarian -->
+   <div class="d-flex flex-column flex-sm-row justify-content-end gap-2 mb-3 ">
+        <form action="/wish" method="GET" class=" flex-grow-1 " style="max-width: 400px;">
+            <div class="input-group">
+                <input type="text" name="cari_sudah" class="form-control " placeholder="Cari barang..." value="{{ $cari_sudah }}">
+                <button class="btn btn-primary px-4" type="submit">Cari</button>
+            </div>
+        </form>
+    </div>
+    <!-- tampilan tabel -->
+    <div class="row d-flex justify-content-center">
+@foreach($wish_sudah as $row)
+    @if($row->status == 'Sudah Dibeli')   
+        <div class="col-md-4 col-lg-3 mb-4">
+             <div class="card h-100 border-success"> @if($row->foto)
+                    <img src="{{ asset('uploads/'.$row->foto) }}" class="card-img-top" style="height: 180px; object-fit: cover;">                  
+                @endif             
+                
+                <div class="card-body d-flex flex-column"> <h4 class="card-title fw-bold text-truncate">{{ $row->nama_barang }}</h4>     
+                    <h5 class="card-text text-primary fw-bold">Rp {{ number_format($row->harga, 0, ',', '.') }}</h5>
+                    <p class="card-text">Kategori: {{ $row->kategori }}</p>
+                    <p class="card-text mb-3"><span class="badge bg-success">{{ $row->status }}</span></p>    
+                    <div class="mt-auto">
+                        @if($row->link)
+                            <a href="{{ $row->link }}" target="_blank" class="btn btn-outline-primary btn-sm w-100 mb-2">Buka Toko 🔗</a>
+                        @endif     
+                    </div>
+                </div>
+             </div>
+         </div> 
+    @endif
+@endforeach
+    </div>
+
+
+<!-- js -->
+ <script>
+    const inputCelengan = document.getElementById('input-celengan');
+    if (inputCelengan) {
+        inputCelengan.focus();
+        // Memindahkan kursor ke posisi paling akhir angka
+        const val = inputCelengan.value;
+        inputCelengan.value = '';
+        inputCelengan.value = val;
+    }
+</script>
 </body>
 </html>

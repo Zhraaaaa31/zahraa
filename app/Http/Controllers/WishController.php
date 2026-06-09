@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Wish; // Memanggil Eloquent Model Wish
+use App\Models\Wish;
 
 class WishController extends Controller
 {
@@ -11,21 +11,31 @@ class WishController extends Controller
     {
         // Menangkap data input celengan dan pencarian dari form
         $total_tabungan = $request->filled('total_tabungan') ? (int)$request->total_tabungan : '';
-        $cari = $request->query('cari');
+      
+        // Menangkap data pencarian
+        $cari_belum = $request->input('cari_belum');
+        $cari_sudah = $request->input('cari_sudah');
 
         // Menghitung total harga otomatis untuk statistik atas
         $total_target = Wish::where('status', 'Belum Dibeli')->sum('harga');
         $total_terbeli = Wish::where('status', 'Sudah Dibeli')->sum('harga');
 
-        // KODE YANG KAMU MINTA: Ambil semua data dari database
-        if (!empty($cari)) {
-            $wish = Wish::where('nama_barang', 'LIKE', "%{$cari}%")->get();
-        } else {
-            $wish = Wish::all(); 
-        }
+        //  Ambil semua data dari database
+     $query_belum = Wish::where('status', 'Belum Dibeli');
+    if (!empty($cari_belum)) {
+        $query_belum->where('nama_barang', 'LIKE', "%{$cari_belum}%");
+    }
+    $wish_belum = $query_belum->get();
+
+    $query_sudah = Wish::where('status', 'Sudah Dibeli');
+    if (!empty($cari_sudah)) {
+        $query_sudah->where('nama_barang', 'LIKE', "%{$cari_sudah}%");
+    }
+    $wish_sudah = $query_sudah->get();
+    $wish = $wish_belum->merge($wish_sudah);
 
         // Dikembalikan ke index sambil mengirim data compact('wish')
-        return view('index', compact('wish', 'total_tabungan', 'cari', 'total_target', 'total_terbeli'));
+        return view('index', compact('wish_belum', 'wish_sudah', 'total_tabungan', 'cari_belum', 'cari_sudah', 'total_target', 'total_terbeli'));
     }
 
     public function create()

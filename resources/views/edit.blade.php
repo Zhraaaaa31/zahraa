@@ -4,33 +4,45 @@
     <meta charset="UTF-8">
     <title>Edit Data Wishlist</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        /* CSS Tambahan untuk memperhalus fokus elemen input */
+        .form-control:focus, .form-select:focus {
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25);
+        }
+    </style>
 </head>
-<body class="bg-light">
-<div class="container mt-4 bg-white p-4 rounded shadow-sm" style="max-width: 700px;">
-    <h4>Edit Data Barang Impian</h4>
-    <hr>
+<body class="bg-light d-flex justify-content-center align-items-center min-vh-100">
+
+<div class="container bg-white p-4 p-md-5 rounded shadow" style="max-width: 600px; border-radius: 16px !important;">
+    <div class="text-center mb-4">
+        <h4 class="fw-bold text-dark mb-1">Edit Data Barang Impian</h4>
+    </div>
     
     <form action="/wish/{{$wish->id}}" method="post" enctype="multipart/form-data">
         @csrf 
         @method('PUT')
         
         <div class="mb-3">
-            <label for="nama_barang" class="form-label">Nama Barang</label>
+            <label for="nama_barang" class="form-label small fw-bold text-secondary">Nama Barang</label>
             <input type="text" name="nama_barang" class="form-control" id="nama_barang" value="{{$wish->nama_barang}}" required>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Harga</label>
-            <input type="number" name="harga" class="form-control" value="{{$wish->harga}}" required>
+            <label class="form-label small fw-bold text-secondary">Harga</label>
+            <div class="input-group">
+                <span class="input-group-text bg-light text-muted fw-bold">Rp</span>
+                <input type="number" name="harga" class="form-control" value="{{$wish->harga}}" required>
+            </div>
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Link Toko</label>
+            <label class="form-label small fw-bold text-secondary">Link Toko</label>
             <input type="url" name="link" class="form-control" value="{{$wish->link}}">
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Kategori</label>
+            <label class="form-label small fw-bold text-secondary">Kategori</label>
             <select name="kategori" class="form-select" required>
                 <option value="MakeUp & Skincare" {{ $wish->kategori == 'MakeUp & Skincare' ? 'selected' : '' }}>MakeUp & Skincare</option>
                 <option value="Aksesoris & Pakaian" {{ $wish->kategori == 'Aksesoris & Pakaian' ? 'selected' : '' }}>Aksesoris & Pakaian</option>
@@ -40,24 +52,24 @@
         </div>
 
         <div class="mb-3">
-            <label class="form-label">Status Pembelian</label>
+            <label class="form-label small fw-bold text-secondary">Status Pembelian</label>
             <select name="status" class="form-select" required>
                 <option value="Belum Dibeli" {{ $wish->status == 'Belum Dibeli' ? 'selected' : '' }}>Belum Dibeli</option>
                 <option value="Sudah Dibeli" {{ $wish->status == 'Sudah Dibeli' ? 'selected' : '' }}>Sudah Dibeli</option>
             </select>
         </div>
 
-        <div class="mb-3">
+            <div class="mb-3">
             <label class="form-label">Foto Barang</label>
-            <input type="file" name="foto" class="form-control mb-2">
-            @if($wish->foto)
-                <p class="text-muted small">File saat ini: <code>{{ $wish->foto }}</code></p>
-            @endif
+            <input type="file" name="foto" class="form-control mb-2"
         </div>
 
-        <button type="submit" class="btn btn-primary">Submit</button>
-        <a href="/wish" class="btn btn-secondary">Batal</a>
+        <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary fw-bold py-2" style="background-color: #3b82f6; border: none;">Simpan Perubahan</button>
+            <a href="/wish" class="btn btn-light text-secondary fw-bold py-2">Batal</a>
+        </div>
     </form>
 </div>
+
 </body>
 </html>
