@@ -42,33 +42,74 @@ class WishController extends Controller
     {
         return view('tambah');
     }
-    
-    public function store(Request $request)
+
+   public function store(Request $request)
     {
         $request->validate([
-           'nama_barang' => 'required',
-           'harga'       => 'required',
-           'kategori'    => 'required',
+            'nama_barang' => 'required',
+            'harga'       => 'required|numeric',
+            'kategori'    => 'required',
+            'link'        => 'nullable|url',
         ]);
 
-        $foto_baru = null;
-        if ($request->hasFile('foto')) {
-            $file = $request->file('foto');
-            $foto_baru = time() . "_" . $file->getClientOriginalName();
-            $file->move(public_path('uploads'), $foto_baru);
+        $fotoUrl = null;
+
+        // Jika user mengisi kolom link toko, kita ambil gambarnya otomatis
+        if ($request->link) {
+            try {
+                // Menambahkan backslash \ memastikan Laravel mencari ke folder global vendor
+                $embed = new \Embed\Embed();
+                $info = $embed->get($request->link);
+                
+                // Mengambil URL gambar utama dari link tersebut
+                if ($info->image) {
+                    $fotoUrl = (string)$info->image; 
+                }
+            } catch (\Exception $e) {
+                // Jika gagal mengambil data/diblokir e-commerce, set null agar tidak crash
+                $fotoUrl = null; 
+            }
         }
 
-        Wish::create([
-            'nama_barang' => $request->nama_barang,
-            'harga'       => $request->harga,
-            'link'        => $request->link,
-            'kategori'    => $request->kategori,
-            'status'      => 'Belum Dibeli',
-            'foto'        => $foto_baru,
-        ]);
-            
-        return redirect('/wish')->with('sukses', 'Data barang impian berhasil ditambahkan!');
+        // Simpan ke database
+        $wish = new Wish();
+        $wish->nama_barang = $request->nama_barang;
+        $wish->harga = $request->harga;
+        $wish->kategori = $request->kategori;
+        $wish->link = $request->link;
+        $wish->foto = $fotoUrl; 
+        $wish->status = 'Belum Dibeli';
+        $wish->save();
+
+        return redirect('/')->with('sukses', 'Wishlist berhasil ditambahkan otomatis dengan gambar!');
     }
+    
+    // public function store(Request $request)
+    // {
+    //     $request->validate([
+    //        'nama_barang' => 'required',
+    //        'harga'       => 'required',
+    //        'kategori'    => 'required',
+    //     ]);
+
+    //     $foto_baru = null;
+    //     if ($request->hasFile('foto')) {
+    //         $file = $request->file('foto');
+    //         $foto_baru = time() . "_" . $file->getClientOriginalName();
+    //         $file->move(public_path('uploads'), $foto_baru);
+    //     }
+
+    //     Wish::create([
+    //         'nama_barang' => $request->nama_barang,
+    //         'harga'       => $request->harga,
+    //         'link'        => $request->link,
+    //         'kategori'    => $request->kategori,
+    //         'status'      => 'Belum Dibeli',
+    //         'foto'        => $foto_baru,
+    //     ]);
+            
+    //     return redirect('/wish')->with('sukses', 'Data barang impian berhasil ditambahkan!');
+    // }
 
     public function edit($id)
     {

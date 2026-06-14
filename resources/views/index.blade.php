@@ -17,7 +17,7 @@
 
     <!-- tabungan -->
 
-<form action="/wish" method="GET" class="mb-4">
+<form action="/" method="GET" class="mb-4">
     @if(request('cari'))
         <input type="hidden" name="cari" value="{{ request('cari') }}">
     @endif
@@ -39,9 +39,6 @@
                            value="{{ $total_tabungan }}"
                            oninput="this.form.submit()">
                 </div>
-                <div class="text-white-50 mt-1" style="font-size: 11px;">
-                    *Tabel rekomendasi di bawah akan langsung berubah otomatis saat Anda mengetik!
-                </div>
             </div>
         </div>
     </div>
@@ -50,7 +47,7 @@
     <!-- hitung total -->
     <div class="row g-3 mb-4 text-center">
         <div class="col-md-6">
-            <div class="p-2 " style="color:#854F0B; background-color: #FAEEDA; border: 2px solid #FAC775; border-radius: 10px color: #0F6E56;">
+            <div class="p-2 " style="background-color: #FAEEDA; border: 2px solid #FAC775; border-radius: 10px color: #0F6E56;">
                 <span class="small fw-bold">TOTAL TARGET WISHLIST:</span>
                 <h5 class="mb-0 fw-bold">Rp {{ number_format($total_target, 0, ',', '.') }}</h5>
             </div>
@@ -70,19 +67,18 @@
         </div>
         <!-- cari dan tambah -->
         <div class="d-flex flex-column flex-sm-row justify-content-end gap-2 mb-3 ">
-            <form action="/wish" method="GET" class=" flex-grow-1 " style="max-width: 400px;">
+            <form action="/" method="GET" class=" flex-grow-1 " style="max-width: 400px;">
                 <div class="input-group">
                     <input type="text" name="cari_belum" class="form-control " placeholder="Cari barang..." value="{{ $cari_belum }}">
                     <button class="btn btn-primary px-4" type="submit">Cari</button>
                 </div>
             </form>
-            <a href="/wish/create" class="btn btn-warning text-white fw-semibold d-flex align-items-center justify-content-center gap-1 " style="background-color: #f79473; border: none;">
+            <a href="/wish/create" class="btn btn-warning text-white fw-semibold d-flex align-items-center justify-content-center gap-1 " style="background-color: #F79473; border: none;">
                 ➕ Tambah Keinginan
             </a>   
         </div>
         <!-- tampilan card -->
     <div class="row d-flex justify-content-center">
-    @php $no_belum = 1; @endphp
     @foreach($wish_belum as $row)
         @if($row->status == 'Belum Dibeli')
             @php
@@ -129,7 +125,7 @@
     <h4 class="mt-5 text-success"> Riwayat Pembelian (Sudah Dibeli)</h4>
     <!-- pencarian -->
    <div class="d-flex flex-column flex-sm-row justify-content-end gap-2 mb-3 ">
-        <form action="/wish" method="GET" class=" flex-grow-1 " style="max-width: 400px;">
+        <form action="/" method="GET" class=" flex-grow-1 " style="max-width: 400px;">
             <div class="input-group">
                 <input type="text" name="cari_sudah" class="form-control " placeholder="Cari barang..." value="{{ $cari_sudah }}">
                 <button class="btn btn-primary px-4" type="submit">Cari</button>
@@ -141,7 +137,8 @@
 @foreach($wish_sudah as $row)
     @if($row->status == 'Sudah Dibeli')   
         <div class="col-md-4 col-lg-3 mb-4">
-             <div class="card h-100 border-success"> @if($row->foto)
+             <div class="card h-100 border-success">  
+                @if($row->foto)
                     <img src="{{ asset('uploads/'.$row->foto) }}" class="card-img-top" style="height: 180px; object-fit: cover;">                  
                 @endif             
                 
