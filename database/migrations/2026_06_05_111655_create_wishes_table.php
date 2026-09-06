@@ -15,10 +15,10 @@ return new class extends Migration
             $table->id();
             $table->string('nama_barang');
             $table->integer('harga');
-            $table->text('link');
-            $table->string('foto');
+            $table->text('link')->nullable(); // Ditambah nullable jika link opsional
+            $table->string('foto')->nullable(); // Ditambah nullable supaya foto boleh kosong
             $table->string('kategori');
-            $table->string('status');
+            $table->string('status')->default('Belum Dibeli'); // Ditambah default status
             $table->timestamps();
         });
     }

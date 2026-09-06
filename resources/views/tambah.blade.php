@@ -5,7 +5,6 @@
     <title>Tambah Data Wishlist</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <style>
-        /* CSS Tambahan untuk memperhalus fokus elemen input */
         .form-control:focus, .form-select:focus {
             border-color: #3b82f6;
             box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25);
@@ -51,13 +50,13 @@
         </div>
 
         <div class="mb-4">
-            <label class="form-label small fw-bold text-secondary">Foto Barang</label>
-            <input type="file" name="foto" class="form-control">
+            <label class="form-label small fw-bold text-secondary">Foto Barang (Opsional jika link terisi)</label>
+            <input type="file" name="foto" class="form-control" accept="image/*">
         </div>
 
         <div class="d-grid gap-2">
             <button type="submit" class="btn btn-primary fw-bold py-2" style="background-color: #3b82f6; border: none;">Simpan Wishlist</button>
-            <a href="/wish" class="btn btn-light text-secondary fw-bold py-2">Batal</a>
+            <a href="/" class="btn btn-light text-secondary fw-bold py-2">Batal</a>
         </div>
     </form>
 </div>

@@ -5,7 +5,6 @@
     <title>Edit Data Wishlist</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
     <style>
-        /* CSS Tambahan untuk memperhalus fokus elemen input */
         .form-control:focus, .form-select:focus {
             border-color: #3b82f6;
             box-shadow: 0 0 0 0.25rem rgba(59, 130, 246, 0.25);
@@ -59,14 +58,19 @@
             </select>
         </div>
 
-            <div class="mb-3">
-            <label class="form-label">Foto Barang</label>
-            <input type="file" name="foto" class="form-control mb-2"
+        <div class="mb-3">
+            <label class="form-label small fw-bold text-secondary">Foto Barang</label>
+            @if($wish->foto)
+                <div class="mb-2">
+                    <img src="{{ asset('uploads/' . $wish->foto) }}" alt="Preview" class="rounded" style="height: 100px; object-fit: cover;">
+                </div>
+            @endif
+            <input type="file" name="foto" class="form-control mb-2" accept="image/*">
         </div>
 
         <div class="d-grid gap-2">
             <button type="submit" class="btn btn-primary fw-bold py-2" style="background-color: #3b82f6; border: none;">Simpan Perubahan</button>
-            <a href="/wish" class="btn btn-light text-secondary fw-bold py-2">Batal</a>
+            <a href="/" class="btn btn-light text-secondary fw-bold py-2">Batal</a>
         </div>
     </form>
 </div>
